@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-TW"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>霜空咖啡 | 在時間的縫隙裡，留一抹霜空。</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;700;900&amp;family=Noto+Sans+TC:wght@300;400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#b84b14",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#211611",
+                        // Mapped from PRD tokens
+                        "washi": "#F4F1EA",
+                        "surface": "#EBE6DA",
+                        "ink": "#594A42",
+                        "muted": "#9CA3AF",
+                        "brass": "#8C7A6B"
+                    },
+                    fontFamily: {
+                        "display": ["'Noto Serif TC'", "serif"],
+                        "body": ["'Noto Serif TC'", "serif"],
+                        "sans": ["'Noto Sans TC'", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem", 
+                        "lg": "0.25rem", 
+                        "xl": "0.5rem", 
+                        "full": "0.75rem",
+                        "none": "0px"
+                    },
+                    boxShadow: {
+                        'text': '0 2px 10px rgba(0,0,0,0.5)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Styles for Vertical Text and Animations */
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            letter-spacing: 0.2em;
+        }
+
+        /* Scroll Indicator Animation */
+        @keyframes scrollLine {
+            0% {
+                transform: scaleY(0);
+                transform-origin: top;
+            }
+            50% {
+                transform: scaleY(1);
+                transform-origin: top;
+            }
+            50.1% {
+                transform: scaleY(1);
+                transform-origin: bottom;
+            }
+            100% {
+                transform: scaleY(0);
+                transform-origin: bottom;
+            }
+        }
+        .animate-scroll-line {
+            animation: scrollLine 2s infinite ease-in-out;
+        }
+
+        /* Fade-in Animation for Initial Load */
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        .animate-hero {
+            animation: fadeInScale 2s ease-out forwards;
+        }
+
+        /* Navbar Transition handled by Tailwind group-hover/JS ideally, but simulated here via fixed classes for pure HTML structure */
+        /* Note: Since strictly NO JS is allowed, the navbar transition on scroll cannot be functionally implemented. 
+           The PRD asks for a transparent nav that changes on scroll. I will provide the transparent state as it is the initial Home state. */
+    </style>
+</head>
+<body class="bg-washi font-body text-ink antialiased selection:bg-surface selection:text-ink relative overflow-x-hidden min-h-screen">
+<!-- Navbar: Transparent overlay state for Home Hero -->
+<nav class="fixed top-0 left-0 w-full z-50 transition-all duration-500 ease-in-out bg-transparent py-5 px-10">
+<div class="max-w-[1200px] mx-auto flex items-center justify-between">
+<!-- Logo -->
+<a class="flex items-center gap-4 text-washi group" href="#">
+<div class="size-6 text-washi group-hover:text-surface transition-colors">
+<!-- Minimalist Logo SVG -->
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 4H6V17.3333V30.6667H24V44H42V30.6667V17.3333H24V4Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h1 class="font-display text-xl font-bold tracking-widest text-washi group-hover:text-surface transition-colors drop-shadow-md">霜空咖啡</h1>
+</a>
+<!-- Links -->
+<div class="flex items-center gap-10">
+<a class="text-washi hover:text-surface font-sans text-sm tracking-[0.1em] transition-colors drop-shadow-md" href="#">關於霜空</a>
+<a class="text-washi hover:text-surface font-sans text-sm tracking-[0.1em] transition-colors drop-shadow-md" href="#">霜空案內</a>
+<a class="text-washi hover:text-surface font-sans text-sm tracking-[0.1em] transition-colors drop-shadow-md" href="#">尋訪霜空</a>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<main class="relative w-full h-screen overflow-hidden flex items-center justify-center bg-background-dark">
+<!-- Hero Background Image -->
+<!-- Alt prompt: "A wide, high-resolution shot of a serene Japanese Showa-era cafe interior. The room features dark, aged walnut wood beams, textured washi paper walls, and soft, natural light filtering through sheer curtains. Vintage wooden tables and chairs sit empty, conveying a quiet, nostalgic, and minimalist mood. The color palette emphasizes warm earth tones, deep browns, and soft creams, illuminated by subtle ambient lighting." -->
+<div class="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat animate-hero" data-alt="A wide, high-resolution shot of a serene Japanese Showa-era cafe interior. The room features dark, aged walnut wood beams, textured washi paper walls, and soft, natural light filtering through sheer curtains. Vintage wooden tables and chairs sit empty, conveying a quiet, nostalgic, and minimalist mood. The color palette emphasizes warm earth tones, deep browns, and soft creams, illuminated by subtle ambient lighting." style="background-image: linear-gradient(rgba(60, 42, 33, 0.4), rgba(60, 42, 33, 0.5)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuA1Q_1D9plOwNi5ZXKVf-FaZOXu5sHVp17VpH_II7gIblIWVBVRPAxUWNAKZ-wi_arxPCKYf6_yU1vjBF3-GvOFAk7nqf8mkf5qS2h_abq7AOdmV0S3syVSqnkMopEmDRli6dmZitg3mgLm_EK6XM_-mIrS3Bx8XeMaLkjuyRzZMkr6OCGr1DTwXgWo4HLeEkn_1xF8HcjPtpD44i1MVmaHUWA2-ZHmPjXzur_p75otmshJHDGiwmXC4K_nKJM96XquGYe1FtBncY4');">
+</div>
+<!-- Hero Typography -->
+<div class="relative z-10 flex flex-col items-center justify-center h-full pt-16">
+<h2 class="font-display text-5xl md:text-6xl text-washi font-light leading-relaxed tracking-[0.2em] vertical-text shadow-text drop-shadow-[0_4px_8px_rgba(0,0,0,0.5)]">
+                在時間的縫隙裡，<br/>留一抹霜空。
+            </h2>
+</div>
+<!-- Scroll Indicator -->
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 z-10">
+<span class="font-sans text-washi/70 text-xs tracking-widest uppercase writing-vertical-rl">Scroll</span>
+<div class="w-[1px] h-[60px] bg-washi/20 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-full bg-washi animate-scroll-line"></div>
+</div>
+</div>
+</main>
+<!-- Dummy section to allow scrolling to test conceptual fixed nav (though JS is needed to change its color) -->
+<section class="min-h-screen bg-washi flex items-center justify-center">
+<div class="text-center space-y-4">
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="energy_savings_leaf">energy_savings_leaf</span>
+<p class="font-display text-ink text-xl tracking-widest">向下滾動的內容預留區塊</p>
+</div>
+</section>
+</body></html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+
+<html lang="zh-TW"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>霜空咖啡 - 霜空案內</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300&amp;family=Noto+Serif+TC:wght@300;400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#b84b14", // Keeping requested primary color for semantic use, though design calls for dark walnut mainly
+            "background-light": "#f8f6f6",
+            "background-dark": "#211611",
+            // Mapping PRD colors to arbitrary names for explicit use based on the brief
+            "washi-bg": "#F4F1EA",
+            "aged-surface": "#EBE6DA",
+            "dark-walnut": "#3C2A21",
+            "faded-ink": "#594A42",
+            "dusty-ash": "#9CA3AF",
+            "muted-brass": "#8C7A6B"
+          },
+          fontFamily: {
+            "display": ["Noto Serif TC", "serif"],
+            "body": ["Noto Serif TC", "serif"],
+            "mono": ["Noto Sans TC", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0px", // PRD specifies 0px for sharp corners
+            "none": "0px",
+            "sm": "0px",
+            "md": "0px",
+            "lg": "0px",
+            "xl": "0px",
+            "2xl": "0px",
+            "3xl": "0px",
+            "full": "0px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      background-color: theme('colors.washi-bg');
+      color: theme('colors.faded-ink');
+      /* Subtle noise texture for vintage feel */
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+    }
+    .hover-scale-image:hover img {
+      transform: scale(1.03);
+    }
+    img {
+      transition: transform 0.6s ease-out;
+    }
+  </style>
+</head>
+<body class="font-body antialiased min-h-screen selection:bg-muted-brass selection:text-washi-bg">
+<!-- Include Shared TopNavBar logic: "Destination" screen, so show nav. -->
+<div class="relative flex h-auto w-full flex-col bg-washi-bg group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<div class="px-40 flex flex-1 justify-center py-5 lg:px-8 md:px-4 sm:px-2">
+<div class="layout-content-container flex flex-col max-w-[1024px] flex-1 w-full">
+<!-- Shared Header -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-dusty-ash/30 px-10 py-3 md:px-4 sm:px-2">
+<div class="flex items-center gap-4 text-dark-walnut">
+<div class="size-4">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 4H6V17.3333V30.6667H24V44H42V30.6667V17.3333H24V4Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-dark-walnut text-lg font-bold leading-tight tracking-[-0.015em] font-display">霜空咖啡</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8 hidden md:flex">
+<div class="flex items-center gap-9">
+<a class="text-dark-walnut text-sm font-medium leading-normal hover:text-primary transition-colors" href="../index.html">首頁</a>
+<a class="text-dark-walnut text-sm font-medium leading-normal hover:text-primary transition-colors" href="../brand_story/code.html">關於霜空</a>
+<a class="text-dark-walnut text-sm font-medium leading-normal hover:text-primary transition-colors" href="code.html">霜空案內</a>
+<a class="text-dark-walnut text-sm font-medium leading-normal hover:text-primary transition-colors" href="../visit_us/code.html">尋訪霜空</a>
+</div>
+</div>
+<!-- Mobile Menu Icon (Placeholder) -->
+<div class="md:hidden flex items-center text-dark-walnut">
+<span class="material-symbols-outlined">menu</span>
+</div>
+</header>
+<!-- Section Title -->
+<div class="pt-24 pb-16 text-center">
+<h1 class="text-dark-walnut text-[40px] font-normal leading-tight tracking-widest font-display mb-2">霜空甘味</h1>
+<p class="text-faded-ink text-[16px] font-light tracking-[0.1em] font-display">季節のデザート</p>
+</div>
+<!-- Masonry Gallery -->
+<!-- Using CSS columns for masonry effect. Adjust gap as needed. -->
+<div class="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6 px-4 pb-24">
+<!-- Item 1: Fruit Chiffon -->
+<div class="break-inside-avoid relative overflow-hidden group hover-scale-image cursor-pointer shadow-sm border border-dusty-ash/20 bg-aged-surface p-2">
+<div class="relative overflow-hidden w-full h-full">
+<img alt="季節水果戚風" class="w-full h-auto object-cover block" data-alt="A top-down view of a delicate slice of chiffon cake topped with fresh seasonal fruits like strawberries and kiwi, sitting on a vintage ceramic plate. The scene is bathed in soft, natural daylight typical of a serene Japanese cafe, creating a warm, nostalgic mood. The background features a textured wooden table, enhancing the Showa-era aesthetic with deep blacks, soft whites, and vibrant fruit accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPiK29YntODe6uKATl75juIEoStKiAqtPo2F05i66QuvxbBVKcdR_LbDHY-Ui_J8aUwegrZQRDLHR7NKA_MSfwgk0R9QL1Vxx1QWa-GUMJaHkqR4bN3kQcxmadXWmMcC92_kOMj8RetN6ad8yzi252eW9Z72lb2mqFs1bRcnubaxvJpuGPzqHnFJSFEmX1SNVX3YIlDYOKepZQC_VruLrVwmGCdTfBtDN04wh7FXsIF10OKtDWIVwg6wPEKstmY79H4F6hUXK72XA"/>
+<!-- Label Overlay -->
+<div class="absolute bottom-0 left-0 w-full bg-[#F4F1EA]/90 h-[60px] flex items-center justify-between px-5 backdrop-blur-sm transition-transform duration-300 transform translate-y-1 group-hover:translate-y-0">
+<span class="font-display text-[16px] text-dark-walnut font-medium tracking-wide">季節水果戚風</span>
+<span class="font-mono text-[14px] text-faded-ink font-light">NT$ 180</span>
+</div>
+</div>
+</div>
+<!-- Item 2: Caramel Pudding -->
+<div class="break-inside-avoid relative overflow-hidden group hover-scale-image cursor-pointer shadow-sm border border-dusty-ash/20 bg-aged-surface p-2">
+<div class="relative overflow-hidden w-full h-full">
+<img alt="手工焦糖布丁" class="w-full h-auto object-cover block" data-alt="A close-up of a smooth, jiggly caramel pudding served in an antique silver-footed glass dish. The dark caramel sauce pools beautifully at the bottom, reflecting soft, diffused light from a nearby window. The setting is a rustic wooden surface in a quiet cafe setting, conveying a sense of timeless elegance and nostalgic comfort." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD40xdY-P7rQtMMaQuLJsRHrgfJZplylRC_HEG9K9IBhNcen38Jy3wgeFS6aQ7tUpY80b2_s0YlG-rLa65cqg7TuEsPzTAESHO5m7uP9F95-eGbwfRI6iH9IkW3idXer_kI4eKLExtP5AvXu07-YO2yhQMXAcKzKtQFBngAIgaLNCgi6ceZpQivUpYN5ybkkA7f5cg89UCh_Ih1lExvjVxZi5N86W9l4Op5mhpw8PwsF2kQ4675O0IFgCWUMVgssW3KQctHQsVhKg"/>
+<!-- Label Overlay -->
+<div class="absolute bottom-0 left-0 w-full bg-[#F4F1EA]/90 h-[60px] flex items-center justify-between px-5 backdrop-blur-sm transition-transform duration-300 transform translate-y-1 group-hover:translate-y-0">
+<span class="font-display text-[16px] text-dark-walnut font-medium tracking-wide">手工焦糖布丁</span>
+<span class="font-mono text-[14px] text-faded-ink font-light">NT$ 120</span>
+</div>
+</div>
+</div>
+<!-- Item 3: Hand Drip Coffee -->
+<div class="break-inside-avoid relative overflow-hidden group hover-scale-image cursor-pointer shadow-sm border border-dusty-ash/20 bg-aged-surface p-2">
+<div class="relative overflow-hidden w-full h-full">
+<img alt="手沖單品咖啡" class="w-full h-auto object-cover block" data-alt="A steaming cup of pour-over black coffee in a minimalist, earthy ceramic mug, resting on a textured linen coaster. The steam rises gently, catching the warm, directional sunlight. The background is slightly out of focus, showing dark walnut wood paneling characteristic of an old Japanese teahouse. The mood is quiet, contemplative, and rich in deep brown tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYnUxNEH8GGw9Vyju10iq0xMqmXfYRAeJhR_1tnrRjQMMhyzssVkEj2hdU_ifgEVoFgE7orwMFJkw93X1bjZnMh82Ua5Xs2h0qOL5R_tu2l_eOTkzg4jSikrN_OeMUuqT03S2S5YmuY3WjkFnD8ACrC8XBn1udb3HNt36fe-MoLj08jQ6WtS3GXKtxZWLscdONq_pKSaD3m-V064_zqQ1s8HqrbCgJ3z3c89dSngbYRLqv0DL8B8rAfmrZY1Ranxq5ZQfEifKhDVc"/>
+<!-- Label Overlay -->
+<div class="absolute bottom-0 left-0 w-full bg-[#F4F1EA]/90 h-[60px] flex items-center justify-between px-5 backdrop-blur-sm transition-transform duration-300 transform translate-y-1 group-hover:translate-y-0">
+<span class="font-display text-[16px] text-dark-walnut font-medium tracking-wide">手沖單品咖啡</span>
+<span class="font-mono text-[14px] text-faded-ink font-light">NT$ 160</span>
+</div>
+</div>
+</div>
+<!-- Item 4: Matcha Roll Cake -->
+<div class="break-inside-avoid relative overflow-hidden group hover-scale-image cursor-pointer shadow-sm border border-dusty-ash/20 bg-aged-surface p-2">
+<div class="relative overflow-hidden w-full h-full">
+<img alt="抹茶生乳捲" class="w-full h-auto object-cover block" data-alt="A thick slice of matcha swiss roll cake with a generous center of fresh white cream, placed on a dark slate plate. The vibrant green of the matcha contrasts beautifully with the stark white cream and dark plate. The lighting is soft and moody, emphasizing the airy texture of the sponge cake. The overall aesthetic is refined, Japanese-inspired, and meticulously plated." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4KhrFU-hoKd5iG772OgZ1KZpK1pORxuaWmn-mTBIPUf9h4dSWUCsMt4bG1svVC7SUQrRv2XMXlBYEY2X_Mz4MquGDbnleaho8nov-K1J-TTdrcoiwSrli2ypTbGFPAJjF-Srmm1tUNeUhZiVs-AGPvzjcBN8FEm2ZZ26d2ofVHb1OxieEEKeSL0hMqlYBa_npyeur5S0njWbJNP6GtorCkt9zxqAsiATG25j9iFPxM4HU_N69bfC9IB-21oMZxpHKk4QWceqmxgU"/>
+<!-- Label Overlay -->
+<div class="absolute bottom-0 left-0 w-full bg-[#F4F1EA]/90 h-[60px] flex items-center justify-between px-5 backdrop-blur-sm transition-transform duration-300 transform translate-y-1 group-hover:translate-y-0">
+<span class="font-display text-[16px] text-dark-walnut font-medium tracking-wide">抹茶生乳捲</span>
+<span class="font-mono text-[14px] text-faded-ink font-light">NT$ 150</span>
+</div>
+</div>
+</div>
+<!-- Item 5: Iced Cafe Latte -->
+<div class="break-inside-avoid relative overflow-hidden group hover-scale-image cursor-pointer shadow-sm border border-dusty-ash/20 bg-aged-surface p-2">
+<div class="relative overflow-hidden w-full h-full">
+<img alt="冰拿鐵" class="w-full h-auto object-cover block" data-alt="A tall glass of iced cafe latte showing distinct layers of milk and dark espresso, with condensation on the outside of the glass. It sits on a worn wooden table next to an old book. Sunlight streams through a window, casting long, dramatic shadows and highlighting the rich amber and creamy white tones of the drink. The atmosphere is relaxing and vintage." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtWAXncysSCEoYiYvxBl4qBOGLpIDADKaER4zouAt1Zy2Q-BHzBua18TYw9SiWjmcPj1DfN_7b5fl7S0oR-Gr8xb8PWBl9-I9U6DAaJWBvkcBsrlKQRS2IYfZyiMYxMFld5MDjX5WZ7giHPcPOXpeV-dtkvWJeAmNkZsbkDhc2zRlT7mZxemVx9zS_KTkJYQlAm9Bld-Cl6C1vz5yXbCf8BBxrHCGTOqmrKQeTV6WodqujMEmVLZqEr3f7YUoZ33_WKlsagwLqBC4"/>
+<!-- Label Overlay -->
+<div class="absolute bottom-0 left-0 w-full bg-[#F4F1EA]/90 h-[60px] flex items-center justify-between px-5 backdrop-blur-sm transition-transform duration-300 transform translate-y-1 group-hover:translate-y-0">
+<span class="font-display text-[16px] text-dark-walnut font-medium tracking-wide">冰拿鐵咖啡</span>
+<span class="font-mono text-[14px] text-faded-ink font-light">NT$ 150</span>
+</div>
+</div>
+</div>
+<!-- Item 6: Strawberry Daifuku -->
+<div class="break-inside-avoid relative overflow-hidden group hover-scale-image cursor-pointer shadow-sm border border-dusty-ash/20 bg-aged-surface p-2">
+<div class="relative overflow-hidden w-full h-full">
+<img alt="草莓大福" class="w-full h-auto object-cover block" data-alt="A traditional Japanese strawberry daifuku mochi cut in half, revealing a whole red strawberry surrounded by sweet red bean paste and soft white mochi. Placed on a piece of textured wagami paper on a dark wooden tray. The lighting is delicate and soft, highlighting the powdery texture of the mochi. The scene evokes a quiet, refined tea time in a heritage building." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNMe6I0ObrjwzVb-Ddmoz1xDl0g66Bx0eGJz82TpDnsDVdv_9paXHsdYvM9U-_C-PS8Xre5dx2pYBzgGv5oJUJYotRVaYSnftaMIpcz0WYmNtsspUIx9C-2x_IHZYQejc8j6-iTIMtZfnz9FCy120rZ4DEwb0kQlisov8hHcN_eYn-6JtK9WW_bDWtSXrsp8FZNfczmQMiVQEFOXZ0vaIOmWkxzw-1HXAuym3Qq-5uNzB83UgRvX3drv41IYVqMhZ1R5-44Kx0Uig"/>
+<!-- Label Overlay -->
+<div class="absolute bottom-0 left-0 w-full bg-[#F4F1EA]/90 h-[60px] flex items-center justify-between px-5 backdrop-blur-sm transition-transform duration-300 transform translate-y-1 group-hover:translate-y-0">
+<span class="font-display text-[16px] text-dark-walnut font-medium tracking-wide">季節果物大福</span>
+<span class="font-mono text-[14px] text-faded-ink font-light">NT$ 100</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

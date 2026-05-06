@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="zh-TW"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>霜空咖啡 - 關於霜空</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600&amp;family=Noto+Sans+TC:wght@300;400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#b84b14",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#211611",
+                        "text-faded": "#594A42",
+                        "muted-border": "#9CA3AF"
+                    },
+                    fontFamily: {
+                        "display": ["'Noto Serif TC'", "serif"],
+                        "body": ["'Noto Serif TC'", "serif"],
+                        "sans": ["'Noto Sans TC'", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f8f6f6;
+            color: #594A42;
+            background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)" opacity="0.03"/%3E%3C/svg%3E');
+        }
+        
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+
+        /* Simple animation utilities since we can't use JS intersection observers effectively here */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .delay-300 {
+            animation-delay: 300ms;
+        }
+        .delay-500 {
+            animation-delay: 500ms;
+        }
+    </style>
+</head>
+<body class="font-body antialiased min-h-screen flex flex-col items-center overflow-x-hidden selection:bg-primary selection:text-white">
+<!-- Top Navigation (Destination Screen, so included based on Relevance Test logic for this unified view conceptually, though technically a focused section. Assuming it's part of the main site flow.) -->
+<nav class="w-full max-w-[1024px] mx-auto px-6 py-8 flex justify-between items-center z-50 relative">
+<a class="text-primary font-display text-xl tracking-widest font-semibold" href="../index.html">霜空</a>
+<div class="hidden md:flex gap-10 font-sans text-sm tracking-widest text-text-faded">
+<a class="hover:text-primary transition-colors" href="../index.html">首頁</a>
+<a class="hover:text-primary transition-colors" href="code.html">關於</a>
+<a class="hover:text-primary transition-colors" href="../menu_sweets/code.html">甘味</a>
+<a class="hover:text-primary transition-colors" href="../visit_us/code.html">尋訪</a>
+</div>
+<button class="md:hidden text-text-faded">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</nav>
+<main class="w-full max-w-[1024px] mx-auto px-6 py-20 md:py-32 flex flex-col items-center">
+<!-- Story Section: Z-pattern Layout -->
+<section class="w-full flex flex-col md:flex-row items-start justify-between gap-16 md:gap-24 mb-32 relative">
+<!-- Left: Vertical Title -->
+<div class="md:w-1/3 flex justify-start md:justify-end animate-fade-up">
+<h1 class="font-display text-primary text-4xl md:text-5xl leading-tight tracking-[0.2em] vertical-text h-auto md:h-[400px]">
+                    時光凝結的老屋
+                </h1>
+</div>
+<!-- Right: Text & First Image -->
+<div class="md:w-2/3 flex flex-col gap-16">
+<div class="max-w-[400px] animate-fade-up delay-300">
+<p class="font-body text-text-faded leading-[2.2] text-base font-light tracking-[0.05em] text-justify">
+                        這裡曾是嘉義木都的見證，歷經歲月洗禮的檜木樑柱與斑駁木窗，被小心翼翼地保留下來。我們以職人精神修繕這座老屋，期望在時間的縫隙裡，為旅人留下一抹靜謐的霜空。
+                    </p>
+<p class="font-body text-text-faded leading-[2.2] text-base font-light tracking-[0.05em] text-justify mt-6">
+                        每一塊木板的紋理，都刻劃著往昔的生活印記。在修復的過程中，我們刻意留下了那些不完美，因為那正是時間賦予的最美裝飾。
+                    </p>
+</div>
+<!-- Image 1 -->
+<div class="w-full max-w-[400px] ml-auto animate-fade-up delay-500">
+<div class="aspect-[3/4] w-full rounded border border-muted-border/30 overflow-hidden relative group">
+<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10"></div>
+<div class="w-full h-full bg-cover bg-center transition-transform duration-1000 group-hover:scale-105" data-alt="A close-up shot of an antique wooden window frame with frosted, textured glass in a traditional Japanese-style cafe. Soft, warm sunlight filters through the glass, casting gentle shadows on the aged wood. The lighting is moody and nostalgic, highlighting the rich, dark walnut tones of the wood against a calm, light-mode background. The aesthetic is serene, vintage Showa-era kissaten style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAhELj2kciVqxIzDOG6qjz1CfSZP3YRKeNG4CFatFy70yR1gxKwluhoNvMeSFk0IyNAl0QQeG5cNVsrCx_SayVF2UAETipwxfPbAaoS-GU-1g6ExLmnUCatJQrGU-XwIYNn1uGw9wsE7P42hCvRjajsaSZMk_NUcI3dq6Bvf8yWHiLd0hKu2OWvrFp7ZAAIwiMNNhiha3deaM77Qj8LgUqQuz_AL95Scqi_OTYqmPU92fJonhZJZv2BVit7mXdEiVvZywhVBNg2F8Q');">
+</div>
+</div>
+<p class="font-sans text-xs text-text-faded/60 mt-3 tracking-widest text-right">斑駁的檜木窗櫺</p>
+</div>
+</div>
+</section>
+<!-- Irregular Image Gallery -->
+<section class="w-full relative py-16">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 relative">
+<!-- Decorative element -->
+<div class="absolute left-1/2 top-0 bottom-0 w-[1px] bg-primary/10 -translate-x-1/2 hidden md:block z-0"></div>
+<!-- Image 2 (Left offset) -->
+<div class="md:col-span-5 md:col-start-2 mt-0 md:mt-24 animate-fade-up relative z-10">
+<div class="aspect-square w-full rounded border border-muted-border/30 overflow-hidden group">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-1000 group-hover:scale-105" data-alt="An elegant, vintage brass pendant lamp hanging from a weathered wooden ceiling in a quiet cafe setting. The warm, low-wattage bulb emits a soft, amber glow that contrasts with the pristine, off-white washi paper walls. The mood is intimate and nostalgic, focusing on the intricate details of the antique lighting fixture. The overall palette is dominated by deep browns, muted brass, and creamy white." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDZNevx40gGgu_tcT3C-1NS14DVpo0_Ft90yWEdRQcC54Ds10lpFEZlxGIRcwV74wuq7mvmCki8efMdt0cNYpiG5XKGPKbphEqG79_f8GKBsWwIaj5YhWv163KGHQLEtBNQ7ccd7Yqwp2WeRU7Rt92JIpGqsvpVCIWraHd0ZIaV4Rgc-Wutqrr2O8J_Hou2kIZ4VTiFtGwmcv_dgDZ1xBG9S4lLbNe2jLW-zgys6hx7YZtEDKZQlRWgp0-LczW0WnRLCJSWPSXTRBM');">
+</div>
+</div>
+</div>
+<!-- Image 3 (Right) -->
+<div class="md:col-span-4 md:col-start-8 animate-fade-up delay-300 relative z-10">
+<div class="aspect-[4/5] w-full rounded border border-muted-border/30 overflow-hidden group">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-1000 group-hover:scale-105" data-alt="A steaming cup of hand-drip coffee served on a rustic, dark walnut wooden tray, placed next to a delicate white ceramic saucer. A small, handcrafted Japanese sweet sits nearby. The scene is illuminated by soft, natural daylight streaming in from a side window, creating a serene and inviting atmosphere. The visual style embodies the quiet, mindful aesthetic of a traditional Japanese tea house." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCo3iXagTD7ijphKnC4Yjak9ptBE529joUEddgY4-JGt2hac3rG8AKu9nn19-I91qWpS25n44h9e5AfpG-TfuZzth9fKksgb4encJG6x0Z6mUq6rpoP8iNXhivwTuCZP8b0gvqXzfB7zr77g6CtHlhjQQhHUgUVMFCRb43JszcpMDAnKoFuDVLhoHnwxGqEXEENlzQ6PDT1FnzHHmYxHO0hfzETr9LN3-GpZvAMt2Xn2uomma56bwJKy5ZWqfMOFwFwkAAl3vKPxQ8');">
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</body></html>
